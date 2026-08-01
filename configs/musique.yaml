@@ -1,0 +1,39 @@
+# MuSiQue experiment configuration
+
+paths:
+  musique_dev: data/musique_ans_v1.0_dev.jsonl
+  results: results/
+  verifier: verifier/
+  repair: repair/
+  baselines: baselines/
+  figures: figures/
+  model_cache: ~/.cache/huggingface
+
+encoder: all-MiniLM-L6-v2
+
+models:
+  qwen2.5-3b: Qwen/Qwen2.5-3B-Instruct
+  llama-3.2-3b: meta-llama/Llama-3.2-3B-Instruct
+  phi-3.5-mini: microsoft/Phi-3.5-mini-instruct
+  qwen2.5-7b: Qwen/Qwen2.5-7B-Instruct
+
+generation:
+  max_new_tokens: 64
+  do_sample: false
+  max_length: 4096
+
+verifier:
+  epochs: 80
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  dropout: 0.15
+  aux_loss_weight: 0.5
+  threshold: 0.5
+
+baselines:
+  self_consistency_samples: 5
+  self_consistency_temperature: 0.7
+  self_consistency_top_p: 0.9
+
+seed: 42

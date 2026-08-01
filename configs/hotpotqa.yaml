@@ -1,0 +1,23 @@
+# HotpotQA cross-dataset validation
+# Reduced scope: 2 models, 3 noise levels, 1500 sampled instances
+
+paths:
+  results: results_hotpotqa/
+  verifier: verifier_hotpotqa/
+  figures: figures/
+  model_cache: ~/.cache/huggingface
+
+encoder: all-MiniLM-L6-v2
+
+dataset:
+  name: hotpotqa
+  split: validation
+  sample_size: 1500
+
+models:
+  qwen2.5-3b: Qwen/Qwen2.5-3B-Instruct
+  phi-3.5-mini: microsoft/Phi-3.5-mini-instruct
+
+noise_levels: [0, 4, -1]
+
+seed: 42
